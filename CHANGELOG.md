@@ -15,6 +15,12 @@
   lets patched nodes replay the block an upgrade stopped at, sync blocks built
   before the upgrade, and follow unpatched proposers during a rolling upgrade
   ([GHSA-xhmq-g59g-c4cv](https://github.com/cometbft/cometbft/security/advisories/GHSA-xhmq-g59g-c4cv))
+- `[state/indexer]` stop a block search once its context is canceled. The kv
+  block indexer checked for cancellation with a `break` that only left the
+  surrounding `select`, so a `block_search` request kept scanning the index after
+  the client had disconnected. This cherry-picks the upstream fix and also moves
+  the checks ahead of the `continue` statements that skipped them
+  ([\#3557](https://github.com/cometbft/cometbft/pull/3557))
 
 ### IMPROVEMENTS
 
